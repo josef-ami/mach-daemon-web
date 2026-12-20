@@ -8885,15 +8885,16 @@ a.ej(q,g)},
 Po:function Po(a,b,c){this.c=a
 this.d=b
 this.a=c},
-Yh:function Yh(a,b,c,d,e,f,g,h){var _=this
+Yh:function Yh(a,b,c,d,e,f,g,h,i){var _=this
 _.b=a
 _.c=b
 _.d=c
 _.e=d
-_.r=e
-_.w=f
-_.x=g
-_.a=h},
+_.f=e
+_.r=f
+_.w=g
+_.x=h
+_.a=i},
 aRV(a){var s,r,q,p=new A.akw(a),o=A.aB(a.h(0,"owner")),n=A.aB(a.h(0,"handle")),m=A.aB(a.h(0,"vehicle")),l=A.aB(a.h(0,"kind")),k=A.fX(a.h(0,"cc")),j=p.$1("kw"),i=A.fX(a.h(0,"runs"))
 if(i==null)i=0
 p.$1("best_0_60_s")
@@ -49055,8 +49056,8 @@ A.lR.prototype={
 L(a){var s=null,r=A.dC(a).b,q=A.RY(s,s,s,s,s,s,s,s,s,s,s,s,s,s,new A.cD(A.i4(12),B.o),new A.aA(r,2,B.q,-1),s,s,s,s),p=this.d,o=p?s:this.e
 return A.dV(A.RX(p?A.FQ(A.aKr(s,r,s,s,s,s,s,3,s,s),26):A.ae(this.c,s,s,s,A.bX(24,r,s,0.08,B.a8),s,s),o,q),76,s)}}
 A.Po.prototype={
-L(a){var s=null,r=A.dC(a)
-return A.f9(s,s,!1,s,new A.Yh(this.c,this.d,s,r.y,r.b.bf(0.25),r.d,r.c,s),B.G)}}
+L(a){var s=null,r=A.dC(a),q=r.b
+return A.f9(s,s,!1,s,new A.Yh(this.c,this.d,s,r.y,q,q.bf(0.3),r.d,r.c,s),B.G)}}
 A.Yh.prototype={
 aC(a3,a4){var s,r,q,p,o,n,m,l,k,j,i,h,g,f,e,d,c,b,a=this,a0=null,a1=a4.io(B.h),a2=a4.gep()/2-24
 for(s=a.b,r=0.5,q=0;!1;++q){p=s[q]
@@ -49082,11 +49083,10 @@ a.zG(a3,"R",a1.R(0,new A.h(a2+6,-26)),15)
 n=t.yv
 h=A.b([],n)
 for(g=o.length,q=0;q<o.length;o.length===g||(0,A.o)(o),++q){p=o[q]
-h.push(new A.h(j+p.a*l,i+-p.b*l))}o=a.e
-A.aWh(a3,h,o,0.6,1,0.2)
-n=A.b([],n)
-for(h=A.bcp(s),g=h.length,q=0;q<h.length;h.length===g||(0,A.o)(h),++q){p=h[q]
-n.push(new A.h(j+p.a*l,i+-p.b*l))}A.aWh(a3,n,o,1,2,0.38)
+h.push(new A.h(j+p.a*l,i+-p.b*l))}A.aWh(a3,h,a.e,0.75,1.5,0.2)
+o=A.b([],n)
+for(n=A.bcp(s),h=n.length,q=0;q<n.length;n.length===h||(0,A.o)(n),++q){p=n[q]
+o.push(new A.h(j+p.a*l,i+-p.b*l))}A.aWh(a3,o,a.f,1,2.5,0.28)
 $.V()
 b=A.aN()
 b.r=a.r.gu()
