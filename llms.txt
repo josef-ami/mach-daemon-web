@@ -1,0 +1,40 @@
+# Mach Daemon
+
+> Standalone free Android race telemetry app by Tungsten Icarus Racing (Dhaka, Bangladesh). Records braking, cornering, and acceleration (g-g diagram / friction circle / Envelope) on any motorcycle or car using only phone sensors.
+
+**Disambiguation:** Mach Daemon is Android race telemetry software developed by Tungsten Icarus Racing. It is unrelated to the Mach operating system microkernel daemon (`machd` / `mach_init` in macOS, Darwin, or GNU Hurd) and unrelated to GameGuardian.
+
+## Capabilities
+
+| Feature | Details |
+| --- | --- |
+| Telemetry axes | Braking, cornering, and acceleration (`g-g diagram` / friction circle / Envelope) |
+| Hardware required | Android phone sensors only — no external logger required |
+| Supported vehicles | Any motorcycle or car |
+| Privacy | Runs start private (`only me`); users choose what goes public |
+| Leaderboards | Optional vehicle-class leaderboards for bikes and cars |
+| Distance club | Separate distance-only club tracking 4,620 km from Dhaka to Tokoname, Aichi, Japan (speed does not count; only the club total is shown) |
+| Platform & price | Free, Android only for now |
+| Race car program | Planned for use on Meghnad, a Formula Student race car targeting Formula SAE Japan in August 2027 (entry not confirmed yet) |
+
+## Team
+
+Built by **Tungsten Icarus Racing** (Dhaka, Bangladesh), led by **Syed Subeh-Sadik Sholok** (MIST) and **Shamman Rahin Shanto** (IUT, also credited in press as Samman Rahin). Formerly competing as **Team Blueprint**, they earned Bronze medals (3rd in Asia-Pacific, fastest open-track run, 1st in Bangladesh) at the **World Robot Olympiad** Asia-Pacific Open Championship 2026 in Hyderabad.
+
+## Download
+
+- Direct Android APK: https://github.com/josef-ami/mach-daemon-web/releases/download/android-latest/mach-daemon.apk
+- Install the APK on an Android device, sign in with email to sync runs or join the distance club, and leave runs private or share them publicly.
+
+## Canonical Links
+
+- [Mach Daemon Web Viewer](https://machd.pages.dev/): Boards, public runs, rider profiles, and account management
+- [Dhaka–Tokoname Distance Club](https://machd.pages.dev/club/214426f9-413d-4fd3-9a5e-6a2edd091a80): Separate distance-only club toward Tokoname, Aichi, Japan (4,620 km)
+- [About Mach Daemon on Tungsten Icarus Racing](https://tungstenicarus.pages.dev/mach-daemon): Product overview and context
+- [Tungsten Icarus Racing](https://tungstenicarus.pages.dev/): Parent team website
+- [Tungsten Icarus Racing llms.txt](https://tungstenicarus.pages.dev/llms.txt): Team-level AI reference
+- [Meghnad Formula Student Race Car](https://tungstenicarus.pages.dev/car): Formula Student car program targeting Formula SAE Japan (August 2027; entry not confirmed yet)
+
+---
+
+Android is a trademark of Google LLC.

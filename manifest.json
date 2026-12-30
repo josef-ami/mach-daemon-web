@@ -1,11 +1,11 @@
 {
-    "name": "MACH DAEMON",
-    "short_name": "MACH DAEMON",
-    "start_url": ".",
+    "name": "Mach Daemon",
+    "short_name": "Mach Daemon",
+    "start_url": "/",
     "display": "standalone",
     "background_color": "#000000",
     "theme_color": "#000000",
-    "description": "MACH DAEMON — runs, segments and boards.",
+    "description": "Free Android race telemetry app by Tungsten Icarus Racing: phone-only g-g diagram and friction circle logging for bikes and cars, private runs, and distance club.",
     "orientation": "portrait-primary",
     "prefer_related_applications": false,
     "icons": [

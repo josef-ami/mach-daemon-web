@@ -1,50 +1,347 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-  <!--
-    Relative base href so one static build works at both "/" (Cloudflare Pages
-    at https://machd.pages.dev/) and "/mach-daemon-web/" (GitHub Pages).
-    All in-app routing uses hash deep links (#/...).
-  -->
-  <base href="./">
-
+  <base href="/">
   <meta charset="UTF-8">
-  <meta content="IE=Edge" http-equiv="X-UA-Compatible">
-  <meta name="description" content="MACH DAEMON — runs, segments and boards.">
+  <meta http-equiv="X-UA-Compatible" content="IE=Edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
 
-  <!--
-    Uncomment the tag below to lay the app out underneath the parts of the
-    screen that the device obstructs, such as a display cutout, the rounded
-    corners of the screen, or a home indicator.
+  <title>Mach Daemon — Android Race Telemetry App | Tungsten Icarus</title>
+  <meta name="description" content="Free Android race telemetry app by Tungsten Icarus Racing: phone-only g-g diagram &amp; friction circle logging for bikes and cars, private runs, and club.">
+  <meta name="theme-color" content="#000000">
 
-    Without it, the browser keeps the app clear of them, and `SafeArea` and
-    `MediaQuery.paddingOf` report no padding. With it, the app covers the whole
-    screen, and it is up to the app to keep its own content out of the way,
-    which is what `SafeArea` is for.
-  -->
-  <!-- <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover"> -->
+  <link rel="canonical" href="https://machd.pages.dev/">
+  <link rel="alternate" type="text/markdown" href="/index.md" title="Mach Daemon (Markdown)">
 
-  <!-- iOS meta tags & icons -->
+  <!-- Open Graph -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Mach Daemon">
+  <meta property="og:title" content="Mach Daemon — Android Race Telemetry App | Tungsten Icarus">
+  <meta property="og:description" content="Free Android race telemetry app by Tungsten Icarus Racing: phone-only g-g diagram &amp; friction circle logging for bikes and cars, private runs, and club.">
+  <meta property="og:url" content="https://machd.pages.dev/">
+  <meta property="og:image" content="https://machd.pages.dev/og-card.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:alt" content="Mach Daemon Android race telemetry app by Tungsten Icarus Racing, showing a g-g diagram friction circle on a black background">
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Mach Daemon — Android Race Telemetry App | Tungsten Icarus">
+  <meta name="twitter:description" content="Free Android race telemetry app by Tungsten Icarus Racing: phone-only g-g diagram &amp; friction circle logging for bikes and cars, private runs, and club.">
+  <meta name="twitter:image" content="https://machd.pages.dev/og-card.png">
+  <meta name="twitter:image:alt" content="Mach Daemon Android race telemetry app by Tungsten Icarus Racing, showing a g-g diagram friction circle on a black background">
+
+  <!-- iOS & Web App icons -->
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black">
-  <meta name="apple-mobile-web-app-title" content="MACH DAEMON">
-  <link rel="apple-touch-icon" href="icons/Icon-192.png">
+  <meta name="apple-mobile-web-app-title" content="Mach Daemon">
+  <link rel="apple-touch-icon" href="/icons/Icon-192.png">
+  <link rel="icon" type="image/x-icon" href="/favicon.ico">
+  <link rel="manifest" href="/manifest.json">
 
-  <!-- Favicon -->
-  <link rel="icon" type="image/x-icon" href="favicon.ico"/>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "SoftwareApplication",
+        "@id": "https://tungstenicarus.pages.dev/#mach-daemon",
+        "name": "Mach Daemon",
+        "applicationCategory": "SportsApplication",
+        "operatingSystem": "Android",
+        "url": "https://machd.pages.dev/",
+        "downloadUrl": "https://github.com/josef-ami/mach-daemon-web/releases/download/android-latest/mach-daemon.apk",
+        "image": "https://machd.pages.dev/og-card.png",
+        "description": "Standalone free Android race telemetry app by Tungsten Icarus Racing that records braking, cornering, and acceleration (g-g diagram / friction circle / Envelope) on any motorcycle or car using only phone sensors. Unrelated to the Mach microkernel daemon (machd) or GameGuardian.",
+        "sameAs": [
+          "https://tungstenicarus.pages.dev/mach-daemon"
+        ],
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        },
+        "featureList": [
+          "Braking, cornering, and acceleration telemetry (g-g diagram / friction circle / Envelope)",
+          "Uses Android phone sensors only with no external logger required",
+          "Works on any motorcycle or car",
+          "Runs start private by default with user-controlled public sharing",
+          "Optional vehicle-class leaderboards for bikes and cars",
+          "Separate distance-only club tracking 4,620 km from Dhaka to Tokoname, Aichi, Japan"
+        ],
+        "author": {
+          "@id": "https://tungstenicarus.pages.dev/#organization"
+        },
+        "publisher": {
+          "@id": "https://tungstenicarus.pages.dev/#organization"
+        }
+      },
+      {
+        "@type": ["Organization", "SportsTeam"],
+        "@id": "https://tungstenicarus.pages.dev/#organization",
+        "name": "Tungsten Icarus Racing",
+        "url": "https://tungstenicarus.pages.dev/",
+        "location": {
+          "@type": "Place",
+          "name": "Dhaka, Bangladesh",
+          "address": {
+            "@type": "PostalAddress",
+            "addressLocality": "Dhaka",
+            "addressCountry": "BD"
+          }
+        }
+      },
+      {
+        "@type": "WebSite",
+        "@id": "https://machd.pages.dev/#website",
+        "name": "Mach Daemon",
+        "url": "https://machd.pages.dev/",
+        "publisher": {
+          "@id": "https://tungstenicarus.pages.dev/#organization"
+        }
+      },
+      {
+        "@type": "WebPage",
+        "@id": "https://machd.pages.dev/#webpage",
+        "url": "https://machd.pages.dev/",
+        "name": "Mach Daemon — Android Race Telemetry App | Tungsten Icarus",
+        "description": "Free Android race telemetry app by Tungsten Icarus Racing: phone-only g-g diagram & friction circle logging for bikes and cars, private runs, and club.",
+        "isPartOf": {
+          "@id": "https://machd.pages.dev/#website"
+        },
+        "mainEntity": {
+          "@id": "https://tungstenicarus.pages.dev/#mach-daemon"
+        },
+        "inLanguage": "en"
+      }
+    ]
+  }
+  </script>
 
-  <title>MACH DAEMON</title>
-  <link rel="manifest" href="manifest.json">
+  <style>
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: #000000;
+      color: #ffffff;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+    .md-seo-shell {
+      max-width: 820px;
+      margin: 0 auto;
+      padding: 40px 20px 56px;
+      color: #f0f0f0;
+    }
+    .md-seo-shell.md-hydrated {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: 0;
+      overflow: hidden;
+      clip-path: inset(50%);
+      pointer-events: none;
+      z-index: -1;
+    }
+    .md-seo-shell .md-kicker {
+      color: #ff4fd8;
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin: 0 0 10px;
+    }
+    .md-seo-shell h1 {
+      font-size: 32px;
+      line-height: 1.15;
+      margin: 0 0 16px;
+      color: #ffffff;
+    }
+    .md-seo-shell h2 {
+      font-size: 20px;
+      line-height: 1.25;
+      margin: 28px 0 10px;
+      color: #ffffff;
+    }
+    .md-seo-shell p {
+      margin: 0 0 14px;
+      color: #d4d4d4;
+      font-size: 16px;
+    }
+    .md-seo-shell .md-lead {
+      font-size: 18px;
+      color: #ffffff;
+    }
+    .md-seo-shell .md-disambig {
+      border-left: 3px solid #ff4fd8;
+      padding: 8px 14px;
+      background: #111111;
+      color: #cfcfcf;
+      font-size: 14px;
+      margin: 16px 0 22px;
+    }
+    .md-seo-shell table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 12px 0 20px;
+      font-size: 15px;
+    }
+    .md-seo-shell th,
+    .md-seo-shell td {
+      border-bottom: 1px solid #262626;
+      padding: 10px 8px;
+      text-align: left;
+      vertical-align: top;
+    }
+    .md-seo-shell th {
+      color: #a0a0a0;
+      font-weight: 600;
+      width: 34%;
+    }
+    .md-seo-shell td {
+      color: #e8e8e8;
+    }
+    .md-seo-shell ul {
+      padding-left: 20px;
+      margin: 8px 0 20px;
+    }
+    .md-seo-shell li {
+      margin: 6px 0;
+    }
+    .md-seo-shell a {
+      color: #ff4fd8;
+      text-decoration: underline;
+      text-underline-offset: 2px;
+    }
+    .md-seo-shell a:hover {
+      color: #ff8ee5;
+    }
+    .md-seo-shell .md-cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin: 20px 0 8px;
+    }
+    .md-seo-shell .md-cta {
+      display: inline-block;
+      padding: 10px 16px;
+      border-radius: 8px;
+      border: 1px solid #333333;
+      background: #161616;
+      color: #ffffff;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 15px;
+    }
+    .md-seo-shell .md-cta-primary {
+      border-color: #ff4fd8;
+      background: #240c20;
+    }
+    .md-seo-shell .md-footer {
+      margin-top: 28px;
+      padding-top: 16px;
+      border-top: 1px solid #262626;
+      color: #8c8c8c;
+      font-size: 13px;
+    }
+  </style>
+
+  <script>
+    // Backwards compatibility for legacy hash deep links (#/club/..., #/run/..., #/u/...).
+    // Strictly ignores Supabase auth hashes such as #access_token=...
+    (function () {
+      var hashRouteRe = /^#(\/(?:club|run|u)\/[^#]+|\/)$/;
+      var hash = window.location.hash;
+      var match = hash && hash.match(hashRouteRe);
+      if (match && (window.location.pathname === '/' || window.location.pathname === '/index.html')) {
+        window.history.replaceState(null, '', match[1]);
+      }
+      window.addEventListener('hashchange', function () {
+        var next = window.location.hash;
+        var nextMatch = next && next.match(/^#(\/(?:club|run|u)\/[^#]+)$/);
+        if (nextMatch) {
+          window.location.replace(nextMatch[1]);
+        }
+      });
+      window.addEventListener('flutter-first-frame', function () {
+        var shell = document.getElementById('md-seo-shell');
+        if (shell) shell.classList.add('md-hydrated');
+      });
+    })();
+  </script>
 </head>
-<body style="background:#000">
-  <!--
-    You can customize the "flutter_bootstrap.js" script.
-    This is useful to provide a custom configuration to the Flutter loader
-    or to give the user feedback during the initialization process.
+<body>
+  <main id="md-seo-shell" class="md-seo-shell">
+    <p class="md-kicker">Tungsten Icarus Racing · Dhaka, Bangladesh</p>
+    <h1>Mach Daemon — Android Race Telemetry App</h1>
+    <p class="md-lead">Mach Daemon is a standalone free Android race telemetry app by Tungsten Icarus Racing in Dhaka, Bangladesh. Using only your phone sensors, it records braking, cornering, and acceleration as a g-g diagram (friction circle / Envelope) on any motorcycle or car with no external data logger required.</p>
 
-    For more details:
-    * https://docs.flutter.dev/platform-integration/web/initialization
-  -->
+    <p class="md-disambig">Mach Daemon is Android race telemetry software developed by Tungsten Icarus Racing — unrelated to the Mach operating system microkernel daemon (<code>machd</code> / <code>mach_init</code>) or GameGuardian.</p>
+
+    <div class="md-cta-row">
+      <a class="md-cta md-cta-primary" href="https://github.com/josef-ami/mach-daemon-web/releases/download/android-latest/mach-daemon.apk">Download Android APK</a>
+      <a class="md-cta" href="https://machd.pages.dev/club/214426f9-413d-4fd3-9a5e-6a2edd091a80">Join Dhaka–Tokoname Distance Club</a>
+    </div>
+
+    <h2>Capabilities</h2>
+    <table>
+      <tbody>
+        <tr>
+          <th>Telemetry axes</th>
+          <td>Braking, cornering, and acceleration (<code>g-g diagram</code> / friction circle / Envelope).</td>
+        </tr>
+        <tr>
+          <th>Hardware</th>
+          <td>Phone sensors only — no external logger required.</td>
+        </tr>
+        <tr>
+          <th>Vehicles</th>
+          <td>Any motorcycle or car, with optional vehicle-class leaderboards.</td>
+        </tr>
+        <tr>
+          <th>Privacy</th>
+          <td>Runs start private by default; riders choose what goes public.</td>
+        </tr>
+        <tr>
+          <th>Distance club</th>
+          <td>Separate distance-only club tracking 4,620 km from Dhaka to Tokoname, Aichi, Japan. Speed does not count and only the club total is shown.</td>
+        </tr>
+        <tr>
+          <th>Platform</th>
+          <td>Free, Android only for now.</td>
+        </tr>
+        <tr>
+          <th>Formula Student plan</th>
+          <td>Planned for use on Meghnad, targeting Formula SAE Japan in August 2027 (entry not confirmed yet).</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h2>Team</h2>
+    <p>Mach Daemon is built by Tungsten Icarus Racing, led by Syed Subeh-Sadik Sholok (MIST) and Shamman Rahin Shanto (IUT, also credited in press as Samman Rahin). Formerly Team Blueprint, they are Bronze medallists (3rd in Asia-Pacific, fastest open-track run, 1st in Bangladesh) at the World Robot Olympiad Asia-Pacific Open Championship 2026 in Hyderabad.</p>
+
+    <h2>Links</h2>
+    <ul>
+      <li><a href="https://tungstenicarus.pages.dev/mach-daemon">About Mach Daemon on Tungsten Icarus Racing</a></li>
+      <li><a href="https://tungstenicarus.pages.dev/">Built by Tungsten Icarus Racing</a></li>
+      <li><a href="https://tungstenicarus.pages.dev/car">Meghnad Formula Student Race Car</a></li>
+      <li><a href="/llms.txt">AI Reference (llms.txt)</a> · <a href="/index.md">Markdown Version (index.md)</a></li>
+    </ul>
+
+    <noscript>
+      <p>The interactive web viewer (leaderboards, public runs, profiles, and club signup) requires JavaScript. You can still download the Android APK and explore the links above.</p>
+    </noscript>
+
+    <footer class="md-footer">
+      <p>Android is a trademark of Google LLC.</p>
+    </footer>
+  </main>
+
   <script src="flutter_bootstrap.js" async></script>
 </body>
 </html>
